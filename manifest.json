@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "mcf.text-transform",
+  "name": "MCF Text Transform",
+  "version": "1.0.0",
+  "author": "MCF",
+  "license": "MIT",
+  "description": "Convert text to UPPERCASE, Sentence case, Title Case, camelCase, snake_case, kebab-case, slugs and more from the Omarchy bar.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "MCF Text Transform",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
