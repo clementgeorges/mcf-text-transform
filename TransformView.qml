@@ -17,6 +17,7 @@ Column {
   RowLayout {
     width: parent.width
     Text {
+      textFormat: Text.PlainText
       Layout.fillWidth: true
       text: "Your text"
       color: view.theme.muted
@@ -24,6 +25,7 @@ Column {
       font.pixelSize: view.theme.small
     }
     Text {
+      textFormat: Text.PlainText
       text: T.counts(input.text)
       color: view.theme.muted
       font.family: view.theme.font
@@ -39,6 +41,7 @@ Column {
   }
 
   Text {
+    textFormat: Text.PlainText
     text: "Convert to"
     color: view.theme.muted
     font.family: view.theme.font
@@ -64,6 +67,7 @@ Column {
   }
 
   Text {
+    textFormat: Text.PlainText
     text: "Result"
     color: view.theme.muted
     font.family: view.theme.font
@@ -87,7 +91,7 @@ Column {
       Layout.fillWidth: true
       Layout.preferredWidth: 1
       text: "Copy result"
-      enabled2: view.output !== ""
+      enabled: view.output !== ""
       onClicked: view.copyRequested(view.output)
     }
     Chip {
@@ -95,7 +99,7 @@ Column {
       Layout.fillWidth: true
       Layout.preferredWidth: 1
       text: "Use as input"
-      enabled2: view.output !== "" && view.output !== input.text
+      enabled: view.output !== "" && view.output !== input.text
       onClicked: { input.text = view.output; view.focusInput() }
     }
     Chip {
@@ -103,7 +107,7 @@ Column {
       Layout.fillWidth: true
       Layout.preferredWidth: 1
       text: "Clear"
-      enabled2: input.text !== ""
+      enabled: input.text !== ""
       onClicked: { input.text = ""; view.focusInput() }
     }
   }

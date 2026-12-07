@@ -1,7 +1,8 @@
 # MCF Text Transform
 
 Change the case of any text from the Omarchy 4 (Quattro) bar. A native shell
-plugin, so it uses your active Omarchy theme and re-colours on theme switch.
+plugin, so it uses your active Omarchy theme (square, accent-coloured, like the rest
+of the shell) and re-colours on theme switch.
 
 ## Install
 
@@ -23,9 +24,11 @@ camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, dot.case and
 url-slug (accents removed). The code-style formats convert each line
 separately, so a pasted list of names becomes a list of variables.
 
-**Close** (or Esc) hides the panel and keeps your text. **Quit** (in the
-panel, or right-click the icon) unloads it from memory. A dimmed icon means
-it isn't running.
+Esc, or a click anywhere outside the panel, hides it and keeps your text.
+**Quit** (the 󰐥 icon at the top of the panel, or right-click the bar icon)
+unloads it from memory. In the panel, the first click turns the icon into a
+red **Quit?** and a second click quits; it goes back if you don't confirm. A
+dimmed icon means it isn't running.
 
 Optional keybinding: `omarchy-shell shell toggle mcf.text-transform '{}'`.
 

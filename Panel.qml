@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -12,22 +13,25 @@ Panel {
   property var anchorItem: null
   property var hostWidget: null
   property string toast: ""
+  property bool confirmQuit: false
 
   // Everything visual is derived from the live Omarchy theme, so switching
   // themes re-colours the panel instantly.
   property QtObject theme: QtObject {
     readonly property color fg: root.barForeground
-    readonly property color bgRaw: root.bar ? root.bar.background : "#1a1b26"
+    readonly property color bgRaw: root.bar ? root.bar.background : Commons.Color.background
     readonly property color bg: Qt.rgba(bgRaw.r, bgRaw.g, bgRaw.b, 1)
-    readonly property color line: Qt.rgba(fg.r, fg.g, fg.b, 0.22)
-    readonly property color hover: Qt.rgba(fg.r, fg.g, fg.b, 0.10)
-    readonly property color field: Qt.rgba(fg.r, fg.g, fg.b, 0.06)
+    readonly property color accent: Commons.Color.accent
+    readonly property color urgent: Commons.Color.urgent
+    readonly property color line: Qt.rgba(fg.r, fg.g, fg.b, 0.16)
+    readonly property color hover: Qt.rgba(fg.r, fg.g, fg.b, 0.08)
+    readonly property color field: Qt.rgba(fg.r, fg.g, fg.b, 0.04)
     readonly property color muted: Qt.rgba(fg.r, fg.g, fg.b, 0.62)
     readonly property string font: root.bar ? root.bar.fontFamily : Style.font.family
     readonly property int body: Style.font.subtitle
     readonly property int small: Math.max(10, Style.font.subtitle - 2)
     readonly property int big: Style.font.subtitle + 4
-    readonly property int radius: 4
+    readonly property int radius: 0
   }
 
   function open() {
@@ -35,10 +39,14 @@ Panel {
   }
 
   function close() {
+    root.confirmQuit = false
     root.controller.hide()
   }
 
+  // First click arms "Quit?", second click quits (same as the Tidal plugin).
   function quitApp() {
+    if (!root.confirmQuit) { root.confirmQuit = true; return }
+    root.confirmQuit = false
     if (root.hostWidget && typeof root.hostWidget.quit === "function") root.hostWidget.quit()
     else root.close()
   }
@@ -58,7 +66,14 @@ Panel {
   }
 
   // Put the cursor in the text box each time the panel opens.
-  onOpenedChanged: if (root.opened) focusTimer.restart()
+  onOpenedChanged: if (root.opened) focusTimer.restart(); else root.confirmQuit = false
+
+  // "Quit?" reverts if not confirmed.
+  Timer {
+    interval: 3500
+    running: root.confirmQuit
+    onTriggered: root.confirmQuit = false
+  }
 
   Timer {
     id: focusTimer
@@ -97,6 +112,7 @@ Panel {
           width: parent.width
           spacing: 6
           Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: "MCF Text Transform"
             color: root.theme.fg
@@ -104,8 +120,18 @@ Panel {
             font.pixelSize: root.theme.big
             font.bold: true
           }
-          Chip { theme: root.theme; Layout.preferredWidth: 64; text: "Close"; onClicked: root.close() }
-          Chip { theme: root.theme; Layout.preferredWidth: 64; text: "Quit"; onClicked: root.quitApp() }
+          Chip {
+            theme: root.theme
+            Layout.alignment: Qt.AlignVCenter
+            flat: !root.confirmQuit
+            danger: root.confirmQuit
+            icon: !root.confirmQuit
+            bold: root.confirmQuit
+            padX: root.confirmQuit ? 10 : 5
+            padY: root.confirmQuit ? 5 : 3
+            text: root.confirmQuit ? "󰐥  Quit?" : "󰐥"
+            onClicked: root.quitApp()
+          }
         }
 
         Rectangle { width: parent.width; height: 1; color: root.theme.line }
@@ -118,9 +144,10 @@ Panel {
         }
 
         Text {
+          textFormat: Text.PlainText
           width: parent.width
           height: implicitHeight
-          text: root.toast !== "" ? root.toast : "Esc to close · Quit unloads it from memory"
+          text: root.toast !== "" ? root.toast : "Esc to close · 󰐥 unloads it from memory"
           color: root.theme.muted
           font.family: root.theme.font
           font.pixelSize: root.theme.small

@@ -12,7 +12,7 @@ Rectangle {
   property int maxHeight: 180
 
   implicitHeight: Math.min(maxHeight, Math.max(minHeight, edit.implicitHeight + 16))
-  radius: theme.radius
+  radius: 0
   color: theme.field
   border.width: 1
   border.color: edit.activeFocus ? theme.fg : theme.line
@@ -49,6 +49,7 @@ Rectangle {
     }
 
     Text {
+      textFormat: Text.PlainText
       visible: edit.text === "" && !edit.readOnly
       text: box.placeholder
       color: box.theme.muted
@@ -65,7 +66,7 @@ Rectangle {
     y: flick.y + flick.visibleArea.yPosition * flick.height
     width: 3
     height: Math.max(12, flick.visibleArea.heightRatio * flick.height)
-    radius: 2
+    radius: 0
     color: box.theme.muted
   }
 }
